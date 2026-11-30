@@ -6,16 +6,36 @@
     "organizationId": "6b0975eb0662e38c3e16d36e",
     "canais": {
       "instagram": "6b097a7f8541f09ecbc0ffbf",
-      "linkedin_perfil": "6b0979ef8541f09ecbc0fb5c"
+      "instagram_pessoal": "6b0dd3c88541f09ecbfb9634",
+      "linkedin_pessoal": "6b0996168541f09ecbc25956"
     }
   },
   "agenda": {
-    "posts_por_semana": 2,
+    "posts_por_semana": 3,
     "dias": [
+      "segunda",
       "quarta",
       "sexta"
     ],
-    "horario": "12:00"
+    "horario": "12:00",
+    "canais_por_dia": {
+      "segunda": [
+        "instagram",
+        "instagram_pessoal",
+        "linkedin_pessoal"
+      ],
+      "quarta": [
+        "instagram",
+        "instagram_pessoal",
+        "linkedin_pessoal"
+      ],
+      "sexta": [
+        "instagram",
+        "instagram_pessoal"
+      ]
+    },
+    "obs_linkedin": "Na sexta o LinkedIn pessoal recebe o post de mercado (agente linkedin-mercado), por isso o post de produto de sexta vai só para os Instagrams.",
+    "agendar_ate_dias_antes": 7
   },
   "pilares": [
     "produto",

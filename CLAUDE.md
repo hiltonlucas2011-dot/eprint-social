@@ -1,6 +1,11 @@
 # Agente de redes sociais — Eprintonline
 
-Este repositório é o agente que cria, faz aprovar e agenda os posts da Eprintonline no **Instagram** (`eprintonline.store`) e no **perfil pessoal do LinkedIn** ("Eprintonline Muito mais do que impressão").
+Este repositório é o agente que cria, faz aprovar e agenda os posts de produtos da Eprintonline em três canais do Buffer:
+- **Instagram da empresa** (`eprintonline.store`): os 3 posts da semana.
+- **Instagram pessoal do Hilton** (`hilton_lucas`): repost dos mesmos 3 posts, com a mesma arte e a mesma legenda.
+- **LinkedIn pessoal do Hilton** ("Hilton Lucas"): 2 dos 3 posts (segunda e quarta). Na sexta o LinkedIn recebe o post de mercado, feito por outro agente (repositório `linkedin-mercado`).
+
+A página de empresa da Eprintonline no LinkedIn não é usada.
 Nada é publicado sem a aprovação do Hilton (Diretor Comercial) na página de aprovação.
 
 ## Visão geral do fluxo
@@ -9,7 +14,7 @@ Nada é publicado sem a aprovação do Hilton (Diretor Comercial) na página de 
 segunda 9h  ──►  GERAR  ──►  página de aprovação  ──►  Hilton aprova / pede ajuste / descarta
                                          (pode editar a legenda antes de aprovar: use o texto salvo no documento)
                                                            │
-ter–sex 8h  ──►  PUBLICAR: aprovados → fila do Buffer (qua/sex 12h)
+seg–sex 8h ──►  PUBLICAR: aprovados → Buffer (seg/qua/sex 12h, canais de config.agenda.canais_por_dia)
                            ajustes   → refaz o post e volta para aprovação
 ```
 
@@ -20,8 +25,8 @@ ter–sex 8h  ──►  PUBLICAR: aprovados → fila do Buffer (qua/sex 12h)
 
 ## Rotina GERAR (toda segunda)
 
-1. Calcule as datas da agenda (quarta e sexta, 12:00, fuso America/Sao_Paulo `-03:00`) dos **próximos 14 dias**. Leia a coleção `posts` da página de aprovação: uma data está **ocupada** se já tem um post `pendente`, `aprovado` ou `agendado` com essa `data_publicacao`. Gere posts **só para as datas livres**, no máximo 2 por rodada, começando pela mais próxima. Se não houver data livre, não gere nada e termine avisando quais datas já estão cobertas.
-2. Escolha 2 temas de **produtos e serviços** (nada de bastidores, equipe ou cases), a partir de `conteudo/pautas.md`, `conteudo/empresa.md` e do histórico.
+1. Calcule as datas da agenda (segunda, quarta e sexta, 12:00, fuso America/Sao_Paulo `-03:00`) dos **próximos 14 dias**, ignorando datas a menos de 2 dias de hoje (não dá tempo de aprovar). Leia a coleção `posts` da página de aprovação: uma data está **ocupada** se já tem um post `pendente`, `aprovado` ou `agendado` com essa `data_publicacao`. Gere posts **só para as datas livres**, no máximo 3 por rodada, começando pela mais próxima. Se não houver data livre, não gere nada e termine avisando quais datas já estão cobertas.
+2. Escolha os temas (um por data livre) de **produtos e serviços** (nada de bastidores, equipe ou cases), a partir de `conteudo/pautas.md`, `conteudo/empresa.md` e do histórico.
    - **O agente propõe os temas com base nos posts já aprovados pelo Hilton.** Antes de escolher, leia na coleção `posts` os documentos `aprovado`/`agendado` (e `conteudo/historico.md`): siga o mesmo tipo de tema, tom, tamanho de legenda e estilo de arte. Leia também os `feedback` de posts que voltaram para `ajuste` e evite o que foi `reprovado`.
    - **Prioridade SmartFrame: 70% dos posts são da linha SmartFrame e 30% dos outros produtos** (`config.mix_de_produtos`). Conte os últimos 10 posts agendados em `conteudo/historico.md`: enquanto os de SmartFrame forem menos de 7 em 10, o próximo post é de SmartFrame. Na prática, a maioria das semanas tem 2 de SmartFrame, e de vez em quando 1 de SmartFrame e 1 de outro produto.
    - Varie os posts de SmartFrame: modelo (Retrofit 100 mm, Slim 65 mm, UltraSlim 30 mm, Back Edge dupla face, 43 mm sem luz, Sinalização 24 mm), uso (loja, vitrine, feira, showroom, evento, corporativo) e benefício (troca do tecido, LED, montagem, bases). Use a seção SmartFrame de `conteudo/pautas.md` e não repita o mesmo ângulo em menos de 4 semanas.
@@ -41,7 +46,7 @@ ter–sex 8h  ──►  PUBLICAR: aprovados → fila do Buffer (qua/sex 12h)
    - `subtitulo` (1–2 frases), `bullets` (0–3 itens curtos) **ou** `destaque` `{valor, legenda}`, `cta`
    - `alt` (texto alternativo da imagem)
    - `legenda_instagram`: gancho na 1ª linha, 3–6 linhas curtas, CTA, 5–10 hashtags no fim, emojis com moderação. CTA: alterne entre direct, link da bio e WhatsApp (11) 98654-4045.
-   - `legenda_linkedin`: publicada no perfil pessoal do LinkedIn; tom profissional/B2B, 4–8 linhas, foco em benefício para o negócio do cliente, 3–5 hashtags, sem excesso de emoji. CTA: site www.eprintonline.com.br e, quando fizer sentido, o WhatsApp (11) 98654-4045.
+   - `legenda_linkedin`: publicada no **perfil pessoal do Hilton** (Diretor Comercial da Eprintonline), em primeira pessoa quando fizer sentido ("Aqui na Eprintonline..."); tom profissional/B2B, 4–8 linhas, foco em benefício para o negócio do cliente, 3–5 hashtags, sem excesso de emoji. CTA: site www.eprintonline.com.br e, quando fizer sentido, o WhatsApp (11) 98654-4045.
 4. Gere as artes: `node scripts/render.js posts/<id>/post.json`. Abra o PNG e confira (texto cortado, acento, contraste). Se o script avisar "texto estourando", encurte o texto.
 5. Faça commit e push de `posts/` (o Buffer baixa a imagem pela URL pública do GitHub: `config.imagens.url_base + posts/<id>/post.png`).
 6. Envie a arte para a página de aprovação como asset (ferramenta Artifact: `url` = `config.aprovacao.pagina_url`, `file_path` = o PNG, `asset: true`). Guarde o caminho `/_blob/...` que voltar: é o `preview_url` (a página não consegue mostrar imagens do GitHub).
@@ -56,14 +61,16 @@ ter–sex 8h  ──►  PUBLICAR: aprovados → fila do Buffer (qua/sex 12h)
 3. `status: "aprovado"` → crie **um post por canal** no Buffer com `create_post`:
    - `mode: "customScheduled"`, `dueAt` = `data_publicacao`, `schedulingType: "automatic"`
    - imagem em `assets[0].image.url` (URL pública do GitHub) com `metadata.altText`
-   - Instagram: `metadata.instagram = {type: "post", shouldShareToFeed: true}`, texto = `legenda_instagram`
-   - LinkedIn (perfil pessoal, canal `linkedin_perfil`): texto = `legenda_linkedin`
+   - **Só agende posts com `data_publicacao` nos próximos 7 dias** (`config.agenda.agendar_ate_dias_antes`); os outros aprovados ficam esperando a próxima rodada. Isso mantém o Buffer abaixo do limite de 10 posts agendados.
+   - Canais conforme o dia da semana de `data_publicacao` (`config.agenda.canais_por_dia`): segunda e quarta → Instagram empresa + Instagram pessoal + LinkedIn pessoal; sexta → só os dois Instagrams.
+   - Instagram empresa e Instagram pessoal: `metadata.instagram = {type: "post", shouldShareToFeed: true}`, texto = `legenda_instagram` (a mesma nos dois)
+   - LinkedIn pessoal (canal `linkedin_pessoal`): texto = `legenda_linkedin`. Não envie `firstComment` (o plano grátis recusa).
    - Depois, `update` do documento: `status: "agendado"`, `buffer_ids: {...}`. Acrescente uma linha em `conteudo/historico.md`.
    - Se `data_publicacao` já passou, **não** publique: use o próximo dia/horário da agenda (`config.agenda`) e registre a nova data.
 4. `status: "ajuste"` → refaça o post seguindo o `feedback`, renderize de novo, faça push, suba a nova arte como asset (novo `preview_url`), e volte o documento para `status: "pendente"` com `feedback` limpo e `versao` + 1. Avise o Hilton.
 5. `status: "reprovado"` → não publique; registre no histórico como descartado.
 6. `pendente` → não faça nada.
-7. Pode haver **várias opções para o mesmo dia**. Agende só as aprovadas. Se mais de uma for aprovada para o mesmo dia, agende a primeira aprovada (`decidido_em`) nesse dia e as outras nos próximos horários livres da agenda (quarta/sexta 12h), avisando o Hilton das novas datas.
+7. Pode haver **várias opções para o mesmo dia**. Agende só as aprovadas. Se mais de uma for aprovada para o mesmo dia, agende a primeira aprovada (`decidido_em`) nesse dia e as outras nos próximos horários livres da agenda (segunda/quarta/sexta 12h), avisando o Hilton das novas datas.
 
 ## Regras que não mudam
 
@@ -74,4 +81,4 @@ ter–sex 8h  ──►  PUBLICAR: aprovados → fila do Buffer (qua/sex 12h)
 - Só posts de **produtos e serviços**. Não crie posts de bastidores, equipe ou cases.
 - Português do Brasil. Site: www.eprintonline.com.br.
 - Cores e fontes só da marca (já aplicadas pelo template). Não edite o logo.
-- Limite do plano grátis do Buffer: 10 posts agendados ao mesmo tempo. Com 2 posts × 2 canais por semana fica dentro.
+- Limite do plano grátis do Buffer: 10 posts agendados ao mesmo tempo, somando todos os canais (inclui o post de mercado do LinkedIn). Por isso só se agenda com até 7 dias de antecedência. Se o Buffer recusar por limite, deixe o post como `aprovado` e avise o Hilton.
