@@ -58,7 +58,8 @@ seg–sex 8h ──►  PUBLICAR: aprovados → Buffer (seg/qua/sex 12h, canais 
 
 1. Leia a coleção `posts` da página de aprovação (ArtifactData `list`).
 2. Ignore documentos com `teste: true` (são só demonstração).
-3. `status: "aprovado"` → crie **um post por canal** no Buffer com `create_post`:
+3. **Antes de agendar, confira a imagem:** se o documento tem `push_pendente: true` ou a `imagem_url` não abre (404), refaça a arte: crie `posts/<id>/post.json` a partir de `post_json`, baixe a foto de `foto_origem` para `posts/<id>/foto.jpg`, rode `node scripts/render.js`, confira o PNG, faça commit e push, confirme que a `imagem_url` abre e só então tire `push_pendente` do documento. Nunca agende um post cuja imagem não abre; nesse caso avise o Hilton.
+   `status: "aprovado"` → crie **um post por canal** no Buffer com `create_post`:
    - `mode: "customScheduled"`, `dueAt` = `data_publicacao`, `schedulingType: "automatic"`
    - imagem em `assets[0].image.url` (URL pública do GitHub) com `metadata.altText`
    - **Só agende posts com `data_publicacao` nos próximos 7 dias** (`config.agenda.agendar_ate_dias_antes`); os outros aprovados ficam esperando a próxima rodada. Isso mantém o Buffer abaixo do limite de 10 posts agendados.
