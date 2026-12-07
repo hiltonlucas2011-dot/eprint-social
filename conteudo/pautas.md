@@ -15,10 +15,10 @@ Só produtos e serviços. Fatos sempre de `empresa.md` e `catalogo.md`.
 - SmartFrame na vitrine: campanha nova sem reformar a loja
 - SmartFrame em feiras e eventos: estrutura leve de alumínio, fácil de levar e montar
 - SmartFrame em showroom e recepção corporativa
-- Impressão do tecido em 1200 DPI e acabamento com baguete de silicone
+- ~~Impressão do tecido em 1200 DPI e acabamento com baguete de silicone~~
 - Bases opcionais: transforma o quadro em totem autoportante
 - Backlight x frontlight: quando vale a pena ter luz
-- Um quadro, várias campanhas: economia na troca só do tecido
+- ~~Um quadro, várias campanhas: economia na troca só do tecido~~
 
 ## Outros produtos (30%)
 
@@ -32,7 +32,7 @@ Só produtos e serviços. Fatos sempre de `empresa.md` e `catalogo.md`.
 - Expositor roll-up e windbanner: presença em eventos e na porta da loja (Sistemas expositores)
 - ~~Rótulos e etiquetas vinílicas personalizadas (Adesivos)~~
 - ~~Papel de parede ecológico PVC-Free (Impressão / Decoração)~~
-- Metacrilato e Alumiboard: quadros modernos para escritório e casa (Decoração)
+- ~~Metacrilato e Alumiboard: quadros modernos para escritório e casa (Decoração)~~
 - ~~Merchandising de PDV: wobbler, stopper e testeira de gôndola (Merchandising)~~
 - Cardápio em PVC semirrígido e jogo americano para restaurantes (Impressão / Merchandising)
 - Expositor de carga em papelão ou poliondas: produto em destaque no ponto de venda (Sistemas expositores)
