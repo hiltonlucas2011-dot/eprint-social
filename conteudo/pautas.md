@@ -13,11 +13,11 @@ Só produtos e serviços. Fatos sempre de `empresa.md` e `catalogo.md`.
 - 43 mm sem iluminação: tecido Oxford sublimado, para parede ou autoportante com base
 - Sinalização ambiental 24 mm: placas e painéis informativos e direcionais
 - SmartFrame na vitrine: campanha nova sem reformar a loja
-- SmartFrame em feiras e eventos: estrutura leve de alumínio, fácil de levar e montar
+- ~~SmartFrame em feiras e eventos: estrutura leve de alumínio, fácil de levar e montar~~
 - SmartFrame em showroom e recepção corporativa
 - ~~Impressão do tecido em 1200 DPI e acabamento com baguete de silicone~~
 - Bases opcionais: transforma o quadro em totem autoportante
-- Backlight x frontlight: quando vale a pena ter luz
+- ~~Backlight x frontlight: quando vale a pena ter luz~~
 - ~~Um quadro, várias campanhas: economia na troca só do tecido~~
 
 ## Outros produtos (30%)
@@ -28,7 +28,7 @@ Só produtos e serviços. Fatos sempre de `empresa.md` e `catalogo.md`.
 - ~~Caixas personalizadas: embalagem com a cara da sua marca, da shelf box à caixa para Correios (Caixas)~~
 - Banner em tecido sintético x lona: qual escolher para cada uso (Impressão)
 - Adesivo para frota: a sua marca rodando pela cidade (Adesivos)
-- Piso print: comunicação no chão, onde todo mundo olha (Impressão)
+- ~~Piso print: comunicação no chão, onde todo mundo olha (Impressão)~~
 - Expositor roll-up e windbanner: presença em eventos e na porta da loja (Sistemas expositores)
 - ~~Rótulos e etiquetas vinílicas personalizadas (Adesivos)~~
 - ~~Papel de parede ecológico PVC-Free (Impressão / Decoração)~~
