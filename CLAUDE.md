@@ -30,7 +30,7 @@ seg–sex 8h ──►  PUBLICAR: aprovados → Buffer (seg/qua/sex 12h, canais 
    - **O agente propõe os temas com base nos posts já aprovados pelo Hilton.** Antes de escolher, leia na coleção `posts` os documentos `aprovado`/`agendado` (e `conteudo/historico.md`): siga o mesmo tipo de tema, tom, tamanho de legenda e estilo de arte. Leia também os `feedback` de posts que voltaram para `ajuste` e evite o que foi `reprovado`.
    - **Prioridade SmartFrame: 70% dos posts são da linha SmartFrame e 30% dos outros produtos** (`config.mix_de_produtos`). Conte os últimos 10 posts agendados em `conteudo/historico.md`: enquanto os de SmartFrame forem menos de 7 em 10, o próximo post é de SmartFrame. Na prática, a maioria das semanas tem 2 de SmartFrame, e de vez em quando 1 de SmartFrame e 1 de outro produto.
    - Varie os posts de SmartFrame: modelo (Retrofit 100 mm, Slim 65 mm, UltraSlim 30 mm, Back Edge dupla face, 43 mm sem luz, Sinalização 24 mm), uso (loja, vitrine, feira, showroom, evento, corporativo) e benefício (troca do tecido, LED, montagem, bases). Use a seção SmartFrame de `conteudo/pautas.md` e não repita o mesmo ângulo em menos de 4 semanas.
-   - Fotos de SmartFrame: o site tem poucas fotos boas. Priorize as do Hilton (coleção `fotos` e pasta `fotos/`). Fotos do site com 480 a 800 px só podem ser usadas com `"foto_ajuste": "contain"`.
+   - Fotos de SmartFrame: o site tem poucas fotos boas. Priorize as do Hilton (coleção `fotos` e pasta `fotos/`). Siga a **Regra das imagens** abaixo.
 3. Para cada post, crie `posts/AAAA-MM-DD-<slug>/post.json` com os campos:
    - `id`, `data_publicacao` (ISO com -03:00), `pilar` (`produto` | `servico`)
    - `layout`: alterne `verde`, `claro` e `marinho` (nunca dois iguais seguidos)
@@ -38,9 +38,15 @@ seg–sex 8h ──►  PUBLICAR: aprovados → Buffer (seg/qua/sex 12h, canais 
      1. **Fotos enviadas pelo Hilton na página de aprovação:** ArtifactData `list` da coleção `fotos` (campos `asset_id`, `produto`, `observacao`, `usos`). Baixe a escolhida com a ferramenta Artifact (`action: "read"`, `url` = página de aprovação, `path` = `asset_id`) e copie para `posts/<id>/foto.jpg`. Depois do post criado, acrescente o `id` do post em `usos` com `update`.
      2. **Fotos da pasta `fotos/` do repositório:** o nome do arquivo diz o produto. Registre o uso em `fotos/usos.md`.
      3. **Fotos do site da loja** (como abaixo).
-     Se o recorte automático cortar o produto (foto quadrada ou produto alto), use `"foto_ajuste": "contain"` para mostrar a foto inteira e `"foto_fundo": "#RRGGBB"` com a cor da borda da foto. Confira sempre se o produto aparece grande e inteiro na arte.
+     **Regra das imagens (definida pelo Hilton em 16/12/2026, vale para todos os posts, principalmente SmartFrame):**
+     1. **Nunca** mostre a foto como uma faixa estreita no meio da arte, com laterais cortadas, esfumaçadas ou com barras de cor. O modo `"foto_ajuste": "contain"` não deve mais ser usado.
+     2. O padrão é a **foto cheia**: `"foto_ajuste": "cheia"`. A foto ocupa o post inteiro (1080×1350) e o título vai **sobre a foto**, com o logo no alto. Use `"texto_posicao": "base"` (padrão) ou `"topo"`, do lado onde a foto tem área livre, sem cobrir o produto. Ajuste o enquadramento com `"foto_posicao"` (por exemplo `"center 30%"`) para o produto aparecer inteiro.
+     3. Se o texto sobre a foto atrapalhar (cobre o produto, fica ilegível ou poluído), use `"texto_na_arte": false`: a arte fica só com a foto e o logo, e o título e as informações vão **apenas na legenda** do post.
+     4. O layout antigo (foto em cima e texto embaixo, `foto_ajuste` ausente) só pode ser usado com foto **horizontal** que preencha toda a largura sem cortar o produto.
+     5. A foto precisa ter boa resolução para ocupar o post: de preferência 1080 px de largura ou mais, nunca menos de 800 px. Foto pequena, foto em que o recorte 4:5 corte o produto, ou foto com marca ou logotipo de cliente não serve: troque a foto ou o tema. Se nenhuma servir, avise o Hilton e peça fotos na página de aprovação.
+     Confira sempre o PNG: produto grande e inteiro, texto legível, nada cortado.
      Use as fotos do Hilton sempre que houver uma do produto do tema, e escolha o tema pensando nelas. Não repita a mesma foto em menos de 6 semanas, se houver outra.
-     A arte com foto não mostra `bullets` (as informações vão na legenda). Se o tema não tiver nenhuma foto boa (800 px ou mais, sem marca de cliente), troque o tema por outro da lista de pautas que tenha.
+     A arte com foto não mostra `bullets` (as informações vão na legenda).
      Fotos do site: em `https://www.eprintonline.store/products/<handle>.json` → `product.images[].src`. Troque `https://cdn.shopify.com/s/files/1/0682/4126/0819/` por `https://www.eprintonline.store/cdn/shop/` para baixar. Baixe uma por vez, com alguns segundos entre elas (o site devolve erro 429 se for rápido demais). Prefira fotos com 800 px ou mais, e **nunca use foto que mostre marca ou logotipo de cliente**.
    - `tag` (2–3 palavras), `titulo` (até ~45 caracteres; `*palavra*` vira destaque de cor)
    - `subtitulo` (1–2 frases), `bullets` (0–3 itens curtos) **ou** `destaque` `{valor, legenda}`, `cta`

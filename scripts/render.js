@@ -21,6 +21,14 @@ const { chromium } = require('playwright');
     // Confere se algum texto estourou a arte
     const overflow = await page.evaluate(() => {
       const el = document.querySelector('.post');
+      if (el.classList.contains('cheia')) {
+        const topo = el.querySelector('.topo img').getBoundingClientRect();
+        const b = el.querySelector('.base, .txt-topo');
+        if (!b) return false;
+        const r = b.getBoundingClientRect();
+        const h1 = b.querySelector('h1');
+        return r.bottom > 1350 || (h1 && h1.getBoundingClientRect().top < topo.bottom + 20);
+      }
       const footer = el.querySelector('footer').getBoundingClientRect();
       const blocks = [...el.querySelectorAll('h1, .sub, ul, .num, .cta')];
       return blocks.some(b => b.getBoundingClientRect().bottom > footer.top + 1) || el.scrollHeight > 1350;

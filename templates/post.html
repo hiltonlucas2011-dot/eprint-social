@@ -94,6 +94,25 @@
   .claro footer   { background: var(--navy); }
   footer img { height: 62px; display: block; }
   footer .site { font-family: 'Figtree'; font-weight: 600; font-size: 28px; letter-spacing: .04em; color: var(--white); }
+
+  /* Variante FOTO CHEIA: a foto ocupa o post inteiro; título por cima (ou nenhum texto na arte) */
+  .post.cheia { padding: 0; background: #111; color: var(--white); }
+  .cheia .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cheia .topo, .cheia .base { position: absolute; left: 0; right: 0; padding: 0 72px; }
+  .cheia .topo { top: 0; padding-top: 56px; padding-bottom: 120px;
+                 background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,0)); display: flex; align-items: center; justify-content: space-between; }
+  .cheia .topo img { height: 54px; display: block; }
+  .cheia .topo .site { font-family: 'Figtree'; font-weight: 600; font-size: 24px; letter-spacing: .04em; }
+  .cheia .base { bottom: 0; padding-top: 220px; padding-bottom: 72px;
+                 background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.72) 55%, rgba(0,0,0,.82)); }
+  .cheia .txt-topo { position: absolute; left: 0; right: 0; top: 150px; padding: 0 72px; }
+  .cheia .tag { color: var(--white); margin-bottom: 22px; font-size: 24px; }
+  .cheia .tag::before { background: var(--green); }
+  .cheia h1 { font-size: 76px; text-shadow: 0 2px 18px rgba(0,0,0,.45); }
+  .cheia h1.m { font-size: 66px; } .cheia h1.s { font-size: 58px; }
+  .cheia h1 em { color: var(--green); }
+  .cheia .sub { font-size: 32px; margin-top: 20px; color: rgba(255,255,255,.92); text-shadow: 0 1px 10px rgba(0,0,0,.5); }
+  .cheia .deco { display: none; }
 </style>
 </head>
 <body>
@@ -114,6 +133,20 @@
       `<li><span class="ck">${CHECK.replace('STROKE', stroke)}</span><span>${esc(b)}</span></li>`).join('');
     const destaque = p.destaque ? `<div class="num">${esc(p.destaque.valor)}<small>${esc(p.destaque.legenda)}</small></div>` : '';
     const foto = p.foto_url ? `<div class="foto${p.foto_ajuste === 'contain' ? ' contain' : ''}"${/^#[0-9a-fA-F]{6}$/.test(p.foto_fundo || '') ? ` style="background:${p.foto_fundo}"` : ''}><img src="${esc(p.foto_url)}" alt=""></div>` : '';
+    if (p.foto_url && p.foto_ajuste === 'cheia') {
+      const pos = /^[\w %.-]+$/.test(p.foto_posicao || '') ? p.foto_posicao : 'center';
+      const comTexto = p.texto_na_arte !== false;
+      const bloco = comTexto ? `${p.tag ? `<div class="tag">${esc(p.tag)}</div>` : ''}<h1 class="${size}">${accent(p.titulo)}</h1>${p.subtitulo ? `<p class="sub">${esc(p.subtitulo)}</p>` : ''}` : '';
+      const noTopo = comTexto && p.texto_posicao === 'topo';
+      document.getElementById('root').innerHTML = `
+        <div class="post cheia">
+          <img class="bg" src="${esc(p.foto_url)}" alt="" style="object-position:${pos}">
+          <div class="topo"><img src="${logo}" alt="eprintonline"><span class="site">www.eprintonline.com.br</span></div>
+          ${noTopo ? `<div class="txt-topo">${bloco}</div>` : ''}
+          ${comTexto && !noTopo ? `<div class="base">${bloco}</div>` : ''}
+        </div>`;
+      return document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))));
+    }
     document.getElementById('root').innerHTML = `
       <div class="post ${layout}${foto ? ' com-foto' : ''}">
         <span class="deco" style="width:620px;height:620px;right:-220px;top:-180px"></span>
