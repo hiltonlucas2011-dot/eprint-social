@@ -4,15 +4,16 @@
   "pilar": "produto",
   "layout": "claro",
   "foto": "foto.jpg",
-  "foto_ajuste": "contain",
-  "foto_fundo": "#FFFFFF",
-  "foto_origem": "https://www.eprintonline.store/cdn/shop/files/smart_30mm_detalhe5.jpg?v=1691450566",
+  "foto_ajuste": "cheia",
+  "foto_origem": "https://www.eprintonline.store/cdn/shop/files/site_smart_30mm_detalhe2copiar.jpg?v=1691450566",
   "tag": "SmartFrame Backlight",
   "titulo": "Tecido em *1200 DPI*, borda de silicone",
   "subtitulo": "Impressão nítida e acabamento que encaixa direto no perfil de alumínio.",
   "bullets": [],
   "cta": "Fale com a gente",
-  "alt": "Detalhe do canto de um SmartFrame Backlight, com o tecido e a baguete de silicone encaixada no perfil de alumínio e os LEDs ao fundo, e o texto Tecido em 1200 DPI, borda de silicone.",
+  "alt": "Foto cheia de uma mão puxando o tecido de um SmartFrame, mostrando a baguete de silicone costurada na borda que encaixa no perfil de alumínio, com o logo da Eprintonline e o texto Tecido em 1200 DPI, borda de silicone.",
   "legenda_instagram": "O acabamento que você não vê é o que faz a diferença. ✨\n\nNo SmartFrame Backlight, o tecido é impresso em 1200 DPI com impressão UV e recebe uma baguete de silicone em toda a borda.\n\nA baguete encaixa no perfil de alumínio e deixa o tecido esticado. Na hora de mudar a campanha, a troca é rápida e sem ferramentas especiais.\n\nChama no WhatsApp (11) 98654-4045 e peça o seu. 📲\n\n#eprintonline #smartframe #backlight #led #vitrine #visualmerchandising #comunicacaovisual",
-  "legenda_linkedin": "Em comunicação de ponto de venda, o acabamento conta tanto quanto a arte.\n\nAqui na Eprintonline, os modelos SmartFrame Backlight têm o tecido impresso em 1200 DPI com impressão UV e acabamento com baguete de silicone. A baguete encaixa no perfil de alumínio, mantém o tecido esticado e permite que o próprio cliente troque a comunicação sem ferramentas especiais.\n\nResultado: um painel iluminado com boa definição e fácil de atualizar a cada campanha.\n\nSaiba mais em www.eprintonline.com.br ou pelo WhatsApp (11) 98654-4045.\n\n#VisualMerchandising #Varejo #PontoDeVenda #ComunicacaoVisual"
+  "legenda_linkedin": "Em comunicação de ponto de venda, o acabamento conta tanto quanto a arte.\n\nAqui na Eprintonline, os modelos SmartFrame Backlight têm o tecido impresso em 1200 DPI com impressão UV e acabamento com baguete de silicone. A baguete encaixa no perfil de alumínio, mantém o tecido esticado e permite que o próprio cliente troque a comunicação sem ferramentas especiais.\n\nResultado: um painel iluminado com boa definição e fácil de atualizar a cada campanha.\n\nSaiba mais em www.eprintonline.com.br ou pelo WhatsApp (11) 98654-4045.\n\n#VisualMerchandising #Varejo #PontoDeVenda #ComunicacaoVisual",
+  "texto_posicao": "base",
+  "foto_posicao": "center"
 }
