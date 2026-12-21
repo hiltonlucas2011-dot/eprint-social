@@ -35,7 +35,7 @@ Só produtos e serviços. Fatos sempre de `empresa.md` e `catalogo.md`.
 - ~~Metacrilato e Alumiboard: quadros modernos para escritório e casa (Decoração)~~
 - ~~Merchandising de PDV: wobbler, stopper e testeira de gôndola (Merchandising)~~
 - Cardápio em PVC semirrígido e jogo americano para restaurantes (Impressão / Merchandising)
-- Expositor de carga em papelão ou poliondas: produto em destaque no ponto de venda (Sistemas expositores)
+- ~~Expositor de carga em papelão ou poliondas: produto em destaque no ponto de venda (Sistemas expositores)~~
 - Impressão fine art com cores certificadas Fogra e G7 (Decoração / Diferenciais)
 - Corte de precisão com mesa Zund: displays e peças em formatos especiais (Diferenciais)
 - Adesivo de vitrine: comunique promoções sem tapar a loja (Adesivos)
