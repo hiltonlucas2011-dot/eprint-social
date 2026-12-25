@@ -15,3 +15,4 @@
 | 25/12/2026 | SmartFrame com luz ou sem luz | SmartFrame | Agendado (Instagram empresa, Instagram pessoal) em 18/12 | 6b25157688350640e978930e, 6b25157ba069ac2a2a368149 |
 | 28/12/2026 | Piso Print | Outros | Agendado (Instagram empresa, Instagram pessoal, LinkedIn pessoal) em 21/12 | 6b290a095697d6cc92106a3f, 6b290a0e5697d6cc92106db5, 6b290a13757db72e6df389e3 |
 | 30/12/2026 | Expositor de Carga em Poliondas | Outros | Agendado (Instagram empresa, Instagram pessoal, LinkedIn pessoal) em 23/12 | 6b2bad06b205fc5c2e3cd1d1, 6b2bad06b205fc5c2e3cd1d2, 6b2bad07d2c51bc3825f4602 |
+| 01/01/2027 | Windbanner | Outros | Agendado (Instagram empresa, Instagram pessoal) em 25/12 | 6b2e4fff3b7750b7ea85023b, 6b2e4fff1190b2fe848e5389 |
