@@ -15,3 +15,7 @@
 | 25/12/2026 | SmartFrame com luz ou sem luz | SmartFrame | Agendado (Instagram empresa, Instagram pessoal) em 18/12 | 6b25157688350640e978930e, 6b25157ba069ac2a2a368149 |
 | 28/12/2026 | Piso Print | Outros | Agendado (Instagram empresa, Instagram pessoal, LinkedIn pessoal) em 21/12 | 6b290a095697d6cc92106a3f, 6b290a0e5697d6cc92106db5, 6b290a13757db72e6df389e3 |
 | 30/12/2026 | Expositor de Carga em Poliondas | Outros | Agendado (Instagram empresa, Instagram pessoal, LinkedIn pessoal) em 23/12 | 6b2bad06b205fc5c2e3cd1d1, 6b2bad06b205fc5c2e3cd1d2, 6b2bad07d2c51bc3825f4602 |
+| 01/01/2027 | Windbanner | Outros | Agendado (Instagram empresa, Instagram pessoal) em 25/12 | 6b2e4fff3b7750b7ea85023b, 6b2e4fff1190b2fe848e5389 |
+| 04/01/2027 | SmartFrame na vitrine | SmartFrame | Agendado (Instagram empresa, Instagram pessoal, LinkedIn pessoal) em 29/12 | 6b33961508b98c8bb3f5ce49, 6b339615800a22049c0c803c, 6b3396163dd7e557e4143061 |
+| 06/01/2027 | SmartFrame Retrofit na loja | SmartFrame | Agendado (Instagram empresa, Instagram pessoal, LinkedIn pessoal) em 30/12 | 6b34e78998eccc947ca93ded, 6b34e7890ddb17bb3ecfacd6, 6b34e78a98eccc947ca93dee |
+| 08/01/2027 | SmartFrame Slim 65 mm no balcão | SmartFrame | Agendado (Instagram empresa, Instagram pessoal) em 01/01 | 6b378a90bb0f54f22d61f268, 6b378a914ded4d9c91e5d685 |
